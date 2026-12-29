@@ -1,0 +1,2 @@
+# Alif – Arabic Letter Lift
+A small, child-friendly, static Arabic letter explorer with 28 standard isolated letters, Arabic letter names, gentle lift-door movement, and a listening-based matching mode. Arabic speech is generated with the macOS Majed Arabic system voice. No ads, accounts, personal information, analytics or server-side storage. Progress is stored locally, on the current device. The site includes a PWA manifest and an offline service worker. Open in Safari, tap Share → Add to Home Screen for standalone access.
