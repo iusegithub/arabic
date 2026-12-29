@@ -3,147 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#182c2b">
+<meta name="theme-color" content="#182d29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="A gentle, interactive Arabic alphabet lift. Tap a letter, open the doors and hear its name.">
-<title>Alif • Letter Lift</title>
+<meta name="description" content="A calm Arabic alphabet sound board. Tap a letter to see it and hear its name.">
+<title>Alif — Arabic letters</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root {color-scheme:dark;--ink:#f5ead7;--muted:#a9b9aa;--bg:#122423;--panel:#263d39;--line:#527267;--gold:#ffd99a;--mint:#b1e2bb;--goldText:#3b3425}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;min-height:100%;background:#152724;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;overscroll-behavior:none}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-button{font:inherit;touch-action:manipulation;cursor:pointer;color:inherit;border:none;user-select:none;-webkit-user-select:none}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:active{transform:translateY(2px)}[hidden]{display:none!important}
-.app{max-width:490px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:32px;height:34px;border-radius:8px;background:#f2d6a2;color:#203633;font:700 27px/1.05 Arial,sans-serif;display:grid;place-items:center;box-shadow:0 2px 0 #bca474}.brandname{font-size:18px;font-weight:760;letter-spacing:-.045em;line-height:1.1}.subtitle{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#9cad9e;margin-top:3px}
-.mode{display:flex;background:#203633;border:1px solid #3b5750;border-radius:12px;padding:3px;gap:2px}.mode button{font-weight:680;font-size:12px;padding:8px 10px;border-radius:8px;background:transparent;color:#b8c9be;white-space:nowrap}.mode button.active{background:#bedeca;color:#20372e}
-.lift{background:linear-gradient(140deg,#2a3f3b,#1c302d);border:1px solid #4b655d;box-shadow:0 12px 25px #04100e60,inset 0 1px #a6b7aa2b;padding:10px 14px 12px;border-radius:24px;position:relative}
-.floorbar{height:29px;display:flex;align-items:center;justify-content:space-between;margin:0 1px 7px}.floor-indicator{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.13em;font-weight:800;color:#b8c5b6}.display{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;letter-spacing:.07em;background:#122a26;color:#f0d79e;border:1px solid #638071;padding:3px 9px;border-radius:6px;line-height:1.05;box-shadow:inset 0 1px 7px #0d1b19}
-.indicators{display:flex;gap:5px;color:#79978a}.indicators i{width:7px;height:7px;border-radius:50%;background:#68847b}.indicators i.active{background:#f7d9a4;box-shadow:0 0 8px #ffda8b}.status{font-size:12px;color:#b8c6b7;font-weight:650;white-space:nowrap}
-.doorframe{position:relative;height:clamp(176px,31svh,270px);border-radius:15px 15px 6px 6px;border:5px solid #6a8274;overflow:hidden;box-shadow:0 5px 0 #182b27,inset 0 0 20px #0005;background:#101d19;isolation:isolate}
-.room{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 38%,#fff0cb 0%,#efd3a3 52%,#ac936c 100%);color:#163d34;overflow:hidden}.room::after{content:"";position:absolute;bottom:0;left:0;right:0;height:10%;background:linear-gradient(0deg,#8d80665e,transparent);pointer-events:none}
-.letter{font-family:"Geeza Pro","Arial",sans-serif;font-weight:700;font-size:clamp(95px,18svh,164px);line-height:1.05;min-height:104px;display:grid;place-items:center;margin-top:-5px;isolation:isolate}.translit{order:2;font-size:12px;line-height:1.1;font-weight:700;letter-spacing:.02em;color:#4c6a57;margin-top:3px}.arabic-label{order:1;font-family:"Geeza Pro","Arial",sans-serif;font-size:21px;line-height:1.3;color:#264b3b;font-weight:700}
-.door{position:absolute;top:0;bottom:0;width:50.1%;z-index:2;background:linear-gradient(100deg,#8aa092 0%,#a9b9aa 12%,#6f8c7c 49%,#a1b3a4 83%,#5a786b);box-shadow:inset 0 0 0 1px #e7e3ce30;transition:transform .38s cubic-bezier(.3,.05,.2,1);will-change:transform}.left{left:0;border-right:1px solid #18342d}.right{right:0;transform:none;border-left:1px solid #18342d;background:linear-gradient(80deg,#8ca195 0%,#bbc6b6 8%,#779181 48%,#aebfb0 85%,#5a786b)}.door::before{content:"";position:absolute;top:12%;bottom:12%;left:17%;right:17%;border:1px solid #304e405e;border-radius:5px;box-shadow:inset 0 0 12px #e0e7ce25,0 0 1px #ede7d5}.open .left{transform:translateX(-90%)}.open .right{transform:translateX(90%)}
-.lift-controls{direction:rtl;display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:8px;margin-top:12px}.steel{direction:ltr;display:flex;align-items:center;justify-content:center;gap:5px;height:42px;border-radius:12px;background:linear-gradient(#d3dfca,#a9bdad);color:#234233;border:1px solid #e1eadb;font-size:14px;font-weight:750;box-shadow:0 3px 0 #526b5e}.steel:active{box-shadow:0 1px 0 #526b5e}.steel.replay{background:linear-gradient(#ffe1ad,#e6c68f);color:#3b3629;border-color:#ffe8bd;box-shadow:0 3px 0 #a58a5b}#previous svg,#next svg{transform:scaleX(-1)}.steel svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.panel{display:flex;flex-direction:column;gap:8px;background:#253c36;border:1px solid #466356;border-radius:20px;padding:10px;box-shadow:0 10px 20px #081a1760}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead strong{font-size:12px}.sectionhead small{color:#b2c2b4;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.groups{direction:rtl;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.group{direction:ltr;background:#172b27;border:1px solid #527064;color:#b2c4b8;border-radius:8px;padding:5px 3px;font-size:11px;font-weight:650;min-height:32px}.group.active{color:#3c3526;background:#e9c98e;border-color:#f4dda7;box-shadow:0 1px 4px #020b08a0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;direction:rtl}.key{min-height:clamp(58px,8.8svh,78px);border-radius:13px;border:1px solid #94a99a;background:linear-gradient(#d7e1d2,#aabdaf);color:#173d31;box-shadow:0 3px 0 #526959;display:flex;align-items:center;justify-content:center;position:relative;flex-direction:column;gap:0;transition:background .12s;direction:ltr}.key:active{box-shadow:0 1px 0 #526959}.key.selected{background:linear-gradient(#fff0c7,#efce90);border-color:#ffebbb;box-shadow:0 3px 0 #ad8c59,0 0 10px #f8d59033}.key .glyph{font-family:"Geeza Pro","Arial",sans-serif;font-size:33px;font-weight:700;line-height:1.03;margin-top:2px}.key .roman{font-family:"Geeza Pro","Arial",sans-serif;font-size:12px;font-weight:720;line-height:1.15;margin-top:3px}.key .num{position:absolute;top:5px;left:7px;font-size:9px;color:#426354;font-weight:700}.key.selected .num{color:#896b38}.key.correct{background:linear-gradient(#e2f3c9,#9ed7a7);border-color:#d3f2d4;box-shadow:0 3px 0 #78a382}.key.retry{animation:nudge .22s ease}.key.visited::after{content:"";height:5px;width:5px;position:absolute;top:7px;right:7px;background:#5d9271;border-radius:50%}
-.quiz-footer{grid-column:span 1;border-radius:10px;background:#1e342e;color:#a8c6ae;border:1px dashed #5e8070;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:5px;font-weight:650;line-height:1.16}
-.hint{display:flex;justify-content:center;align-items:center;gap:7px;font-size:11px;letter-spacing:.015em;color:#a4b9aa;text-align:center;flex:1;min-height:14px}.hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-#quizPrompt{font-size:17px;color:#496357;font-weight:760;margin-top:8px}.quiz-symbol{font-size:70px;color:#315d46;line-height:1;min-height:75px;display:flex;align-items:center;justify-content:center}.quiet{font-size:11px;color:#94aaa0;text-align:center;margin-top:1px}
-@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
-@media(max-height:730px) and (max-width:600px){.app{gap:8px;padding:8px 12px 10px}.lift{padding:7px 10px 10px}.doorframe{height:clamp(150px,29svh,215px)}.letter{font-size:clamp(88px,17svh,130px)}.lift-controls{margin-top:9px}.panel{padding:8px;gap:6px}.key{min-height:58px}.hint{font-size:10px}.group{min-height:29px}}
-@media(min-width:700px){.app{padding-top:22px}.doorframe{height:270px}.letter{font-size:160px}.key{min-height:76px}}
-@media(prefers-reduced-motion:reduce){.door{transition:none}.key.retry{animation:none}}
+:root{color-scheme:dark;--bg:#182d29;--ink:#f5ead7;--soft:#a9bdae;--cream:#f4e2bb;--dark:#244638}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid #e7d3a3;outline-offset:3px}
+.app{max-width:500px;margin:auto;min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:20px 18px 28px;display:flex;flex-direction:column;justify-content:center;gap:17px}
+header{display:flex;align-items:center;justify-content:center}
+h1{font-size:16px;font-weight:650;letter-spacing:.15em;margin:0;color:var(--soft)}
+.card{display:grid;place-items:center;min-height:clamp(220px,38svh,305px);background:#f4e2bb;border:1px solid #ffedcf;border-radius:30px;box-shadow:0 7px 0 #a28b65,0 12px 26px #0a1c1766;color:var(--dark);padding:7px 14px 15px}
+#letter{font-family:"Geeza Pro","Arial",sans-serif;font-size:clamp(175px,30svh,258px);font-weight:700;line-height:1.1;text-align:center;min-width:0;display:block}
+.groups{display:flex;direction:rtl;gap:8px}
+.group{flex:1;display:flex;gap:4px;align-items:center;justify-content:center;min-height:43px;border:1px solid #638275;border-radius:11px;background:#233d34;color:#c3d2c2;font-family:"Geeza Pro","Arial",sans-serif;font-size:20px;font-weight:650}
+.group.active{background:#e2cd9c;color:#385043;border-color:#f3dfb6}
+.group .divider{opacity:.4;font-size:13px}
+.grid{display:flex;direction:rtl;flex-wrap:wrap;justify-content:center;gap:10px;padding-bottom:4px}
+.key{flex:0 0 calc((100% - 30px)/4);display:grid;place-items:center;min-height:clamp(74px,11.5svh,91px);border:1px solid #bfd1bd;border-radius:18px;background:linear-gradient(#dce6d4,#b7c9b4);color:#244638;box-shadow:0 4px 0 #718e7b;font-family:"Geeza Pro","Arial",sans-serif;font-size:clamp(42px,7.1svh,55px);font-weight:700;line-height:1;position:relative;padding:3px}
+.key.selected{background:linear-gradient(#fff0cc,#efd29a);border-color:#fff0d1;box-shadow:0 4px 0 #b39766;color:#294437}
+.key:active,.group:active{transform:translateY(2px)}
+.key:active{box-shadow:0 1px 0 #718e7b}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-height:720px){.app{padding:12px 15px 18px;gap:12px}.card{min-height:clamp(195px,36svh,260px);border-radius:24px}#letter{font-size:clamp(145px,27svh,215px)}.group{min-height:39px}.key{min-height:68px}}
+@media(min-width:700px){.app{gap:20px}.card{min-height:310px}.key{min-height:90px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 </head>
 <body>
-<main class="app" aria-label="Arabic letter lift">
-<header>
-<div class="brand"><div class="brandmark" lang="ar">أ</div><div><div class="brandname">Alif</div><div class="subtitle">Letter lift</div></div></div>
-<div class="mode" aria-label="Game mode"><button id="exploreMode" class="active" aria-pressed="true">Explore</button><button id="quizMode" aria-pressed="false">Find it</button></div>
-</header>
-<section class="lift" aria-label="Lift">
-<div class="floorbar"><div class="floor-indicator"><span>FLOOR</span><span class="display" id="floor">01</span></div><div class="indicators" aria-hidden="true"><i class="active"></i><i></i><i></i></div><span class="status" id="status" aria-live="polite">Ready</span></div>
-<div class="doorframe open" id="doors">
-<div class="room" aria-live="polite"><div class="letter" id="letter" lang="ar" dir="rtl">ا</div><div class="translit" id="name">Alif</div><div class="arabic-label" id="arabicName" lang="ar" dir="rtl">أَلِف</div><div id="quizPrompt" hidden>Find the letter</div></div>
-<div class="door left" aria-hidden="true"></div><div class="door right" aria-hidden="true"></div>
-</div>
-<div class="lift-controls">
-<button class="steel" id="previous" aria-label="Previous letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7"/></svg><span>Back</span></button>
-<button class="steel replay" id="replay" aria-label="Hear the letter again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 5 9H2v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 5a9 9 0 0 1 0 14"/></svg><span id="replayLabel">Hear it</span></button>
-<button class="steel" id="next" aria-label="Next letter"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-</div>
+<main class="app" aria-label="Arabic letter sound board">
+<header><h1>Alif</h1></header>
+<section class="card" aria-label="Selected Arabic letter">
+<div id="letter" lang="ar" dir="rtl" aria-live="polite">ا</div>
 </section>
-<section class="panel" aria-label="Arabic letters">
-<div class="sectionhead"><strong id="panelTitle">Choose a letter</strong><small id="range">1–7 of 28</small></div>
-<div class="groups" id="groups" aria-label="Letter groups"></div>
-<div class="grid" id="keys"></div>
-</section>
-<div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-5 14l-1 4 5-2a8 8 0 1 0 1-16Z"/><path d="M9 11h6m-3-3v6"/></svg><span id="hintText">Tap a button. Say the letter together.</span></div>
+<nav class="groups" id="groups" aria-label="Arabic alphabet groups" dir="rtl"></nav>
+<section class="grid" id="keys" aria-label="Arabic letters" dir="rtl"></section>
+<div id="audioStatus" class="visually-hidden" aria-live="polite"></div>
 </main>
 <script>
 'use strict';
 const LETTERS=[
-['ا','Alif','أَلِف'],['ب','Bā','بَاء'],['ت','Tā','تَاء'],['ث','Thā','ثَاء'],['ج','Jīm','جِيم'],['ح','Ḥā','حَاء'],['خ','Khā','خَاء'],
-['د','Dāl','دَال'],['ذ','Dhāl','ذَال'],['ر','Rā','رَاء'],['ز','Zāy','زَاي'],['س','Sīn','سِين'],['ش','Shīn','شِين'],['ص','Ṣād','صَاد'],
-['ض','Ḍād','ضَاد'],['ط','Ṭā','طَاء'],['ظ','Ẓā','ظَاء'],['ع','ʿAyn','عَيْن'],['غ','Ghayn','غَيْن'],['ف','Fā','فَاء'],['ق','Qāf','قَاف'],
-['ك','Kāf','كَاف'],['ل','Lām','لَام'],['م','Mīm','مِيم'],['ن','Nūn','نُون'],['ه','Hā','هَاء'],['و','Wāw','وَاو'],['ي','Yā','يَاء']
+['ا','أَلِف'],['ب','بَاء'],['ت','تَاء'],['ث','ثَاء'],['ج','جِيم'],['ح','حَاء'],['خ','خَاء'],
+['د','دَال'],['ذ','ذَال'],['ر','رَاء'],['ز','زَاي'],['س','سِين'],['ش','شِين'],['ص','صَاد'],
+['ض','ضَاد'],['ط','طَاء'],['ظ','ظَاء'],['ع','عَيْن'],['غ','غَيْن'],['ف','فَاء'],['ق','قَاف'],
+['ك','كَاف'],['ل','لَام'],['م','مِيم'],['ن','نُون'],['ه','هَاء'],['و','وَاو'],['ي','يَاء']
 ];
 const $=id=>document.getElementById(id);
-let current=0,group=0,mode='explore',target=0,answered=false,busyTimer=0,quizTimer=0,speechToken=0;
-let visited=new Set();
-try{visited=new Set(JSON.parse(localStorage.getItem('alifVisited')||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<28))}catch(e){}
-const audio=new Audio();audio.preload='auto';audio.playsInline=true;let audioIndex=-1;
-function sound(i){
- const token=++speechToken;
- audio.pause(); if(window.speechSynthesis)window.speechSynthesis.cancel();
- if(audioIndex!==i){audio.src='audio/'+String(i+1).padStart(2,'0')+'.mp3';audioIndex=i}
- try{audio.currentTime=0}catch(e){}
- const promise=audio.play();
- if(promise)promise.catch(()=>{
-  if(token!==speechToken||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-  const voice=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
-  if(!voice){$('status').textContent='Sound unavailable';return}
-  const msg=new SpeechSynthesisUtterance(LETTERS[i][2]);msg.lang=voice.lang;msg.voice=voice;msg.rate=.75;
-  window.speechSynthesis.speak(msg);
- });
+let current=0,group=0,playing=false,pendingAction=null,speechToken=0,audioIndex=-1,watchdog=0;
+const audio=new Audio();audio.preload='auto';audio.playsInline=true;
+function whenQuiet(action){
+ if(playing){pendingAction=action;return}
+ action();
 }
-function stopSound(){speechToken++;audio.pause();if(window.speechSynthesis)window.speechSynthesis.cancel()}
-function visit(i){visited.add(i);try{localStorage.setItem('alifVisited',JSON.stringify([...visited]))}catch(e){}}
-function setLetter(i){$('letter').textContent=LETTERS[i][0];$('name').textContent=LETTERS[i][1];$('arabicName').textContent=LETTERS[i][2];$('floor').textContent=String(i+1).padStart(2,'0');$('letter').classList.remove('quiz-symbol');$('name').hidden=false;$('arabicName').hidden=false;$('quizPrompt').hidden=true}
-function setMode(next){
- clearTimeout(busyTimer);clearTimeout(quizTimer);stopSound();mode=next;
- $('exploreMode').classList.toggle('active',next==='explore');$('exploreMode').setAttribute('aria-pressed',next==='explore');
- $('quizMode').classList.toggle('active',next==='quiz');$('quizMode').setAttribute('aria-pressed',next==='quiz');
- $('replayLabel').textContent=next==='quiz'?'Hear clue':'Hear it';$('replay').setAttribute('aria-label',next==='quiz'?'Hear the clue again':'Hear the letter again');
- $('panelTitle').textContent=next==='quiz'?'Can you find it?':'Choose a letter';
- $('hintText').textContent=next==='quiz'?'Listen, then tap the matching letter.':'Tap a button. Say the letter together.';
- $('previous').hidden=next==='quiz';$('next').querySelector('span').textContent=next==='quiz'?'New':'Next';
- $('next').setAttribute('aria-label',next==='quiz'?'New letter clue':'Next letter');
- $('replay').parentElement.style.gridTemplateColumns=next==='quiz'?'1.65fr 1fr':'';
- if(next==='quiz')newRound(true);else{setLetter(current);$('doors').classList.add('open');$('status').textContent='Ready';render()}
+function finishSound(token){
+ if(token!==speechToken)return;
+ clearTimeout(watchdog);playing=false;
+ const action=pendingAction;pendingAction=null;
+ if(action)action();
+}
+function sound(i){
+ const token=++speechToken;let usedFallback=false;playing=true;$('audioStatus').textContent='';
+ function fallback(){
+  if(token!==speechToken||usedFallback)return;
+  usedFallback=true;clearTimeout(watchdog);audio.onended=null;audio.onerror=null;audio.pause();
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('audioStatus').textContent='Sound unavailable';finishSound(token);return}
+  const voice=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+  if(!voice){$('audioStatus').textContent='Sound unavailable';finishSound(token);return}
+  const msg=new SpeechSynthesisUtterance(LETTERS[i][1]);msg.lang=voice.lang;msg.voice=voice;msg.rate=.62;
+  msg.onend=()=>finishSound(token);msg.onerror=()=>finishSound(token);
+  watchdog=setTimeout(()=>{window.speechSynthesis.cancel();finishSound(token)},5500);
+  window.speechSynthesis.speak(msg);
+ }
+ audio.onended=()=>finishSound(token);audio.onerror=fallback;
+ if(audioIndex!==i){audio.src='audio/v3/'+String(i+1).padStart(2,'0')+'.mp3';audioIndex=i}
+ try{audio.currentTime=0}catch(e){}
+ watchdog=setTimeout(fallback,5500);
+ const promise=audio.play();if(promise)promise.catch(fallback);
 }
 function render(){
+ $('letter').textContent=LETTERS[current][0];$('letter').setAttribute('aria-label',LETTERS[current][1]);
  const groups=$('groups');groups.replaceChildren();
- for(let g=0;g<4;g++){const b=document.createElement('button');b.type='button';b.className='group'+(g===group?' active':'');b.textContent=(g*7+1)+' – '+(g*7+7);b.setAttribute('aria-label','Letters '+(g*7+1)+' to '+(g*7+7));b.setAttribute('aria-pressed',g===group);b.onclick=()=>{group=g;if(mode==='quiz')newRound(true);else choose(g*7)};groups.append(b)}
- $('range').textContent=(group*7+1)+'–'+(group*7+7)+' of 28';
+ for(let g=0;g<4;g++){
+  const b=document.createElement('button');b.type='button';b.className='group'+(g===group?' active':'');
+  b.setAttribute('aria-label','Letters '+(g*7+1)+' to '+(g*7+7));b.setAttribute('aria-pressed',g===group);
+  const first=document.createElement('span');first.lang='ar';first.textContent=LETTERS[g*7][0];
+  const dash=document.createElement('span');dash.className='divider';dash.textContent='–';dash.setAttribute('aria-hidden','true');
+  const last=document.createElement('span');last.lang='ar';last.textContent=LETTERS[g*7+6][0];b.append(first,dash,last);
+  b.onclick=()=>whenQuiet(()=>{group=g;current=g*7;render()});groups.append(b);
+ }
  const grid=$('keys');grid.replaceChildren();
  for(let i=group*7;i<group*7+7;i++){
-  const key=document.createElement('button');key.type='button';key.className='key'+(mode==='explore'&&i===current?' selected':'')+(mode==='quiz'&&answered&&i===target?' correct':'')+(visited.has(i)?' visited':'');
-  key.setAttribute('aria-label',LETTERS[i][1]+', '+LETTERS[i][0]);key.setAttribute('aria-pressed',mode==='explore'&&i===current);key.dataset.index=i;
-  const num=document.createElement('span');num.className='num';num.textContent=i+1;num.setAttribute('aria-hidden','true');
-  const glyph=document.createElement('span');glyph.className='glyph';glyph.lang='ar';glyph.textContent=LETTERS[i][0];
-  const roman=document.createElement('span');roman.className='roman';roman.lang='ar';roman.dir='rtl';roman.textContent=LETTERS[i][2];
-  key.append(num,glyph,roman);key.onclick=()=>mode==='explore'?choose(i):guess(i,key);grid.append(key);
+  const key=document.createElement('button');key.type='button';key.className='key'+(i===current?' selected':'');key.lang='ar';key.textContent=LETTERS[i][0];
+  key.setAttribute('aria-label',LETTERS[i][1]);key.setAttribute('aria-pressed',i===current);
+  key.onclick=()=>whenQuiet(()=>{current=i;group=Math.floor(i/7);render();sound(i)});grid.append(key);
  }
- const tag=document.createElement('div');tag.className='quiz-footer';tag.textContent=mode==='explore'?'7 letters\nper stop':'Listen\n& find';tag.style.whiteSpace='pre-line';grid.append(tag);
 }
-function choose(i){
- clearTimeout(busyTimer);clearTimeout(quizTimer);const was=current;current=(i+28)%28;group=Math.floor(current/7);visit(current);render();
- sound(current);
- if(was===current&&$('doors').classList.contains('open')){setLetter(current);$('status').textContent='Listen';return}
- $('doors').classList.remove('open');$('status').textContent='Doors closing';$('floor').textContent=String(current+1).padStart(2,'0');
- busyTimer=setTimeout(()=>{setLetter(current);$('doors').classList.add('open');$('status').textContent='Doors open'},390)
-}
-function newRound(play){
- clearTimeout(busyTimer);clearTimeout(quizTimer);answered=false;const old=target;
- target=group*7+Math.floor(Math.random()*7);
- if(target===old)target=group*7+((target-group*7+1)%7);
- $('letter').textContent='?';$('letter').classList.add('quiz-symbol');$('name').hidden=true;$('arabicName').hidden=true;$('quizPrompt').hidden=false;$('quizPrompt').textContent='Listen & find';$('floor').textContent='??';$('doors').classList.add('open');$('status').textContent='Listening';render();if(play)sound(target)
-}
-function guess(i,key){
- if(answered){if(i===target)sound(target);return}
- if(i!==target){key.classList.remove('retry');void key.offsetWidth;key.classList.add('retry');$('status').textContent='Try again';$('quizPrompt').textContent='Listen once more';sound(target);return}
- answered=true;visit(i);sound(i);$('status').textContent='Well done!';$('doors').classList.remove('open');render();
- busyTimer=setTimeout(()=>{setLetter(i);$('doors').classList.add('open');$('status').textContent='Well done!';$('hintText').textContent='Tap New for another letter.'},390)
-}
-$('exploreMode').onclick=()=>{if(mode!=='explore'){setMode('explore');sound(current)}};
-$('quizMode').onclick=()=>{if(mode!=='quiz')setMode('quiz')};
-$('previous').onclick=()=>choose(current-1);
-$('next').onclick=()=>{if(mode==='quiz'){$('hintText').textContent='Listen, then tap the matching letter.';newRound(true)}else choose(current+1)};
-$('replay').onclick=()=>{sound(mode==='quiz'?target:current);$('status').textContent=mode==='quiz'&&answered?'Well done!':'Listen'};
-window.addEventListener('pagehide',stopSound);
-setLetter(0);render();
+window.addEventListener('pagehide',()=>{
+ speechToken++;playing=false;pendingAction=null;clearTimeout(watchdog);audio.onended=null;audio.onerror=null;audio.pause();if(window.speechSynthesis)window.speechSynthesis.cancel();
+});
+render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
